@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://e11d6tg5ccqa"]
 
-[ext_resource type="Script" uid="uid://b4dwae45wnunp" path="res://scripts/player/ship_controller_v03.gd" id="1_xkl07"]
+[ext_resource type="Script" uid="uid://dsqs66epdx2v4" path="res://scripts/player/ship_controller_v04.gd" id="1_xkl07"]
+[ext_resource type="Script" uid="uid://dydis38xt1t3w" path="res://scripts/other/health_component.gd" id="2_f2yoa"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f2yoa"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_vtccy"]
 
@@ -24,6 +29,16 @@ collision_mask = 4
 script = ExtResource("1_xkl07")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2025792211]
+transform = Transform3D(1.0362345, 0, 0, 0, 0.6072813, 0, 0, 0, 3.0778592, 0, 0, 0)
+shape = SubResource("BoxShape3D_f2yoa")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1593343633]
+transform = Transform3D(1.4448283, 0, 0, 0, 0.32820892, 0, 0, 0, 1.1759069, -1.2602897, 0, 0.49820495)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=61870438]
+transform = Transform3D(1.4448283, 0, 0, 0, 0.32820892, 0, 0, 0, 1.1759069, 1.2762793, 0, 0.49820495)
+shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="Visual" type="Node3D" parent="." unique_id=1529274235]
 
@@ -45,3 +60,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_xkl07")
 [node name="CameraRig" type="Node3D" parent="." unique_id=498383465]
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=2100996519]
+
+[node name="Health" type="Node" parent="." unique_id=1755501832]
+script = ExtResource("2_f2yoa")

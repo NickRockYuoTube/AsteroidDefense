@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://c1b3yqwlqmwrp"]
 
+[ext_resource type="Script" uid="uid://dydis38xt1t3w" path="res://scripts/other/health_component.gd" id="1_f4dms"]
+
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7ckyv"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
@@ -23,3 +25,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_6qc2q")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1856263330]
 shape = SubResource("SphereShape3D_yf5fn")
+
+[node name="Health" type="Node" parent="." unique_id=1590312322]
+script = ExtResource("1_f4dms")
