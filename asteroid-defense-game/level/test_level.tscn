@@ -2,16 +2,20 @@
 
 [ext_resource type="Sky" uid="uid://3vvmr73x5jtm" path="res://material/new_sky.tres" id="1_dsqel"]
 [ext_resource type="PackedScene" uid="uid://e11d6tg5ccqa" path="res://prefab/player/ship.tscn" id="2_s65ib"]
+[ext_resource type="PackedScene" uid="uid://c1b3yqwlqmwrp" path="res://prefab/other/earth.tscn" id="3_22gpc"]
+[ext_resource type="PackedScene" uid="uid://n058ys8c8thm" path="res://prefab/other/moon.tscn" id="4_xowea"]
+[ext_resource type="PackedScene" uid="uid://dq5h2q3pcec5" path="res://prefab/other/sun.tscn" id="5_v7kku"]
 
 [sub_resource type="Environment" id="Environment_d0u6y"]
 background_mode = 2
 sky = ExtResource("1_dsqel")
+ambient_light_source = 3
+ambient_light_color = Color(0.24563466, 0.30153415, 0.4342955, 1)
+ambient_light_sky_contribution = 0.7
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_7numd"]
 
 [sub_resource type="Compositor" id="Compositor_fcnqv"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
 
 [node name="TestLevel" type="Node3D" unique_id=1544726658]
 
@@ -21,23 +25,21 @@ camera_attributes = SubResource("CameraAttributesPractical_7numd")
 compositor = SubResource("Compositor_fcnqv")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1843742308]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, -180, 0, 0)
+light_color = Color(2.1168277, 1.7775085, 1.4636434, 1)
 
-[node name="Ship" parent="." unique_id=686999749 instance=ExtResource("2_s65ib")]
+[node name="Ship" parent="." unique_id=686999749 node_paths=PackedStringArray("sun") instance=ExtResource("2_s65ib")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 90)
+sun = NodePath("../World/Sun")
 
-[node name="TestObjects" type="Node3D" parent="." unique_id=66307566]
+[node name="World" type="Node3D" parent="." unique_id=858083495]
 
-[node name="Cube01" type="MeshInstance3D" parent="TestObjects" unique_id=891482318]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, -40)
-mesh = SubResource("BoxMesh_g4v7s")
+[node name="Earth" parent="World" unique_id=521576869 instance=ExtResource("3_22gpc")]
 
-[node name="Cube02" type="MeshInstance3D" parent="TestObjects" unique_id=727834925]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 20, 10, -70)
-mesh = SubResource("BoxMesh_g4v7s")
+[node name="Moon" parent="World" unique_id=211118935 node_paths=PackedStringArray("earth", "sun") instance=ExtResource("4_xowea")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 0)
+earth = NodePath("../Earth")
+sun = NodePath("../Sun")
 
-[node name="Cube03" type="MeshInstance3D" parent="TestObjects" unique_id=156664757]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -25, -10, -90)
-mesh = SubResource("BoxMesh_g4v7s")
-
-[node name="Cube04" type="MeshInstance3D" parent="TestObjects" unique_id=1903366945]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 30, -120)
-mesh = SubResource("BoxMesh_g4v7s")
+[node name="Sun" parent="World" unique_id=1590215705 instance=ExtResource("5_v7kku")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 0, 0)

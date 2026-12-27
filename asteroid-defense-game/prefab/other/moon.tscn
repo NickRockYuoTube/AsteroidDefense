@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://n058ys8c8thm"]
+
+[ext_resource type="Script" uid="uid://dfi8um6sm21qv" path="res://scripts/other/planet/moon_orbit.gd" id="1_h7p5y"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h7p5y"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
+radius = 10.0
+height = 20.0
+radial_segments = 32
+rings = 16
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yf5fn"]
+radius = 10.0
+
+[node name="Moon" type="AnimatableBody3D" unique_id=211118935]
+collision_layer = 4
+physics_material_override = SubResource("PhysicsMaterial_h7p5y")
+script = ExtResource("1_h7p5y")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1334782124]
+mesh = SubResource("SphereMesh_g4v7s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1451227943]
+shape = SubResource("SphereShape3D_yf5fn")

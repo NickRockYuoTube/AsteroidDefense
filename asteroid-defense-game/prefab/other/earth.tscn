@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c1b3yqwlqmwrp"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7ckyv"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
+radius = 30.0
+height = 60.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6qc2q"]
+albedo_color = Color(0.097842015, 0.24179702, 0.45332274, 1)
+metallic = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yf5fn"]
+radius = 30.0
+
+[node name="Earth" type="StaticBody3D" unique_id=521576869]
+collision_layer = 4
+physics_material_override = SubResource("PhysicsMaterial_7ckyv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=672248600]
+mesh = SubResource("SphereMesh_g4v7s")
+surface_material_override/0 = SubResource("StandardMaterial3D_6qc2q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1856263330]
+shape = SubResource("SphereShape3D_yf5fn")

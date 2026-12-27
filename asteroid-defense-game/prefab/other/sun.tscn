@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dq5h2q3pcec5"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1n4ai"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
+radius = 60.0
+height = 120.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qsmw4"]
+shading_mode = 0
+albedo_color = Color(2.1168277, 1.7373986, 0.67984104, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qsmw4"]
+radius = 60.0
+
+[node name="Sun" type="StaticBody3D" unique_id=1590215705]
+collision_layer = 4
+physics_material_override = SubResource("PhysicsMaterial_1n4ai")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=658086471]
+mesh = SubResource("SphereMesh_g4v7s")
+surface_material_override/0 = SubResource("StandardMaterial3D_qsmw4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=305199562]
+shape = SubResource("SphereShape3D_qsmw4")

@@ -1,6 +1,9 @@
 [gd_resource type="Sky" format=3 uid="uid://3vvmr73x5jtm"]
 
+[ext_resource type="Texture2D" uid="uid://dt0d8k6jotrq1" path="res://material/blue_nebulae_1.png" id="1_u532u"]
+
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_s65ib"]
+panorama = ExtResource("1_u532u")
 filter = false
 
 [resource]
