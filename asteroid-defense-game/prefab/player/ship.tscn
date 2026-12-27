@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://e11d6tg5ccqa"]
+
+[ext_resource type="Script" uid="uid://b4dwae45wnunp" path="res://scripts/player/ship_controller_v03.gd" id="1_xkl07"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_vtccy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f2yoa"]
+albedo_color = Color(0.15516847, 0.3604298, 0.31844324, 1)
+metallic = 1.0
+metallic_specular = 0.51
+
+[sub_resource type="BoxMesh" id="BoxMesh_xkl07"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vtccy"]
+albedo_color = Color(0.6156863, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f2yoa"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xkl07"]
+albedo_color = Color(0, 0.6392157, 0, 1)
+
+[node name="Ship" type="CharacterBody3D" unique_id=686999749]
+script = ExtResource("1_xkl07")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2025792211]
+
+[node name="Visual" type="Node3D" parent="." unique_id=1529274235]
+
+[node name="Body" type="MeshInstance3D" parent="Visual" unique_id=317397034]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 3, 0, 0, 0)
+mesh = SubResource("BoxMesh_vtccy")
+surface_material_override/0 = SubResource("StandardMaterial3D_f2yoa")
+
+[node name="WingLeft" type="MeshInstance3D" parent="Visual" unique_id=318431656]
+transform = Transform3D(1.5, 0, 0, 0, 0.2, 0, 0, 0, 1.2, -1.25, 0, 0.5)
+mesh = SubResource("BoxMesh_xkl07")
+surface_material_override/0 = SubResource("StandardMaterial3D_vtccy")
+
+[node name="WingRight" type="MeshInstance3D" parent="Visual" unique_id=2003768654]
+transform = Transform3D(1.5, 0, 0, 0, 0.2, 0, 0, 0, 1.2, 1.25, 0, 0.5)
+mesh = SubResource("BoxMesh_f2yoa")
+surface_material_override/0 = SubResource("StandardMaterial3D_xkl07")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=498383465]
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=2100996519]

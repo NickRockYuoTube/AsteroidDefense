@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b0hne0lr62okx"]
+
+[ext_resource type="Sky" uid="uid://3vvmr73x5jtm" path="res://material/new_sky.tres" id="1_dsqel"]
+[ext_resource type="PackedScene" uid="uid://e11d6tg5ccqa" path="res://prefab/player/ship.tscn" id="2_s65ib"]
+
+[sub_resource type="Environment" id="Environment_d0u6y"]
+background_mode = 2
+sky = ExtResource("1_dsqel")
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_7numd"]
+
+[sub_resource type="Compositor" id="Compositor_fcnqv"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+
+[node name="TestLevel" type="Node3D" unique_id=1544726658]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=529349587]
+environment = SubResource("Environment_d0u6y")
+camera_attributes = SubResource("CameraAttributesPractical_7numd")
+compositor = SubResource("Compositor_fcnqv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1843742308]
+
+[node name="Ship" parent="." unique_id=686999749 instance=ExtResource("2_s65ib")]
+
+[node name="TestObjects" type="Node3D" parent="." unique_id=66307566]
+
+[node name="Cube01" type="MeshInstance3D" parent="TestObjects" unique_id=891482318]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, -40)
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="Cube02" type="MeshInstance3D" parent="TestObjects" unique_id=727834925]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 20, 10, -70)
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="Cube03" type="MeshInstance3D" parent="TestObjects" unique_id=156664757]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -25, -10, -90)
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="Cube04" type="MeshInstance3D" parent="TestObjects" unique_id=1903366945]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 30, -120)
+mesh = SubResource("BoxMesh_g4v7s")
