@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c02yrmrp2042t"]
+
+[ext_resource type="Script" uid="uid://b0c6nj08suqdc" path="res://scripts/other/asteroid/asteroid.gd" id="1_j07fc"]
+[ext_resource type="Script" uid="uid://0id002uve7x6" path="res://scripts/other/asteroid/asteroid_config.gd" id="2_c3u50"]
+
+[sub_resource type="Resource" id="Resource_c3u50"]
+script = ExtResource("2_c3u50")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+radius = 1.0
+
+[node name="Asteroid" type="Area3D" unique_id=1182383537]
+script = ExtResource("1_j07fc")
+config = SubResource("Resource_c3u50")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=631252252]
+shape = SubResource("SphereShape3D_g4v7s")
+
+[node name="Visual" type="Node3D" parent="." unique_id=399299339]
