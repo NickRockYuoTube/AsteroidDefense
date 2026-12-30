@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://n058ys8c8thm"]
 
 [ext_resource type="Script" uid="uid://dfi8um6sm21qv" path="res://scripts/other/planet/moon_orbit.gd" id="1_h7p5y"]
+[ext_resource type="PackedScene" uid="uid://wmvxt0yiw4je" path="res://models/moon.glb" id="2_7ckyv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h7p5y"]
 
@@ -19,7 +20,11 @@ physics_material_override = SubResource("PhysicsMaterial_h7p5y")
 script = ExtResource("1_h7p5y")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1334782124]
+visible = false
 mesh = SubResource("SphereMesh_g4v7s")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1451227943]
 shape = SubResource("SphereShape3D_yf5fn")
+
+[node name="moon" parent="." unique_id=1221810024 instance=ExtResource("2_7ckyv")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
