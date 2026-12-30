@@ -1,30 +1,72 @@
 [gd_scene format=3 uid="uid://c1b3yqwlqmwrp"]
 
 [ext_resource type="Script" uid="uid://dydis38xt1t3w" path="res://scripts/other/health_component.gd" id="1_f4dms"]
+[ext_resource type="PackedScene" uid="uid://dlarap2g1nj2f" path="res://models/earth.glb" id="1_g0rkh"]
+[ext_resource type="Shader" uid="uid://dr4pqd4fi0h0n" path="res://material/shader_earth_clouds.gdshader" id="3_y5lq0"]
+[ext_resource type="Shader" uid="uid://ci2hp8tbpymn6" path="res://material/shader_earth_atmosphere.gdshader" id="4_yeqoq"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7ckyv"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
-radius = 30.0
-height = 60.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6qc2q"]
-albedo_color = Color(0.097842015, 0.24179702, 0.45332274, 1)
-metallic = 1.0
-
 [sub_resource type="SphereShape3D" id="SphereShape3D_yf5fn"]
 radius = 30.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_y5lq0"]
+frequency = 0.006
+domain_warp_enabled = true
+domain_warp_amplitude = 80.0
+domain_warp_frequency = 0.008
+domain_warp_fractal_lacunarity = 2.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_m6nxb"]
+width = 2048
+height = 1024
+noise = SubResource("FastNoiseLite_y5lq0")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ugljv"]
+render_priority = 0
+shader = ExtResource("3_y5lq0")
+shader_parameter/cloud_texture = SubResource("NoiseTexture2D_m6nxb")
+shader_parameter/cloud_color = Color(0.95, 0.97, 1, 1)
+shader_parameter/coverage = 0.5200000247
+shader_parameter/opacity = 0.750000035625
+shader_parameter/cloud_speed = 0.005
+shader_parameter/distortion = 0.003
+
+[sub_resource type="SphereMesh" id="SphereMesh_yf5fn"]
+radius = 31.0
+height = 61.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y5lq0"]
+render_priority = 1
+shader = ExtResource("4_yeqoq")
+shader_parameter/atmosphere_color = Color(0.39911738, 0.58518595, 0.7226483, 1)
+shader_parameter/intensity = 0.650000030875
+shader_parameter/fresnel_power = 4.00000016625
+
+[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
+radius = 31.5
+height = 63.0
 
 [node name="Earth" type="StaticBody3D" unique_id=521576869]
 collision_layer = 4
 physics_material_override = SubResource("PhysicsMaterial_7ckyv")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=672248600]
-mesh = SubResource("SphereMesh_g4v7s")
-surface_material_override/0 = SubResource("StandardMaterial3D_6qc2q")
+[node name="earth2" parent="." unique_id=1789391735 instance=ExtResource("1_g0rkh")]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1856263330]
 shape = SubResource("SphereShape3D_yf5fn")
 
 [node name="Health" type="Node" parent="." unique_id=1590312322]
 script = ExtResource("1_f4dms")
+
+[node name="Clouds" type="MeshInstance3D" parent="." unique_id=1482076304]
+material_override = SubResource("ShaderMaterial_ugljv")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_yf5fn")
+
+[node name="Atmosphere" type="MeshInstance3D" parent="." unique_id=672248600]
+material_override = SubResource("ShaderMaterial_y5lq0")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_g4v7s")

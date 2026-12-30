@@ -30,10 +30,6 @@ environment = SubResource("Environment_d0u6y")
 camera_attributes = SubResource("CameraAttributesPractical_7numd")
 compositor = SubResource("Compositor_fcnqv")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1843742308]
-transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, -280, 0, 0)
-light_color = Color(2.1168277, 1.7775085, 1.4636434, 1)
-
 [node name="Ship" parent="." unique_id=686999749 node_paths=PackedStringArray("sun") instance=ExtResource("2_s65ib")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 90)
 sun = NodePath("../World/Sun")
@@ -52,6 +48,13 @@ sun = NodePath("../Sun")
 [node name="Sun" parent="World" unique_id=1590215705 instance=ExtResource("5_v7kku")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 0, 0)
 collision_mask = 0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="World/Sun" unique_id=163615877]
+light_color = Color(1.0568186, 0.8789473, 0.6763718, 1)
+shadow_enabled = true
+omni_range = 1000.0
+omni_attenuation = 0.0
+omni_shadow_mode = 0
 
 [node name="MissionController" type="Node" parent="." unique_id=2024232758 node_paths=PackedStringArray("ship", "earth", "moon", "sun", "earth_health")]
 script = ExtResource("6_xowea")
