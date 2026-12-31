@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="AsteroidConfig" format=3 uid="uid://2set8f6cbq1c"]
 
 [ext_resource type="Script" uid="uid://0id002uve7x6" path="res://scripts/other/asteroid/asteroid_config.gd" id="1_1c52e"]
+[ext_resource type="PackedScene" uid="uid://fpcsg4w75kkl" path="res://models/Ass_teroids_2.glb" id="1_5xfad"]
 
 [resource]
 script = ExtResource("1_1c52e")
+model = ExtResource("1_5xfad")

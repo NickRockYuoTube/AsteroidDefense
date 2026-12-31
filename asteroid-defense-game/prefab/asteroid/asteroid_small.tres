@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="AsteroidConfig" format=3 uid="uid://bufivqj5q5tel"]
 
 [ext_resource type="Script" uid="uid://0id002uve7x6" path="res://scripts/other/asteroid/asteroid_config.gd" id="1_7vdnh"]
+[ext_resource type="PackedScene" uid="uid://bmossurssccn2" path="res://models/Ass_teroids_1.glb" id="1_pdvum"]
 
 [resource]
 script = ExtResource("1_7vdnh")
@@ -10,3 +11,4 @@ speed = 20.0
 mass = 1.0
 earth_damage = 0
 ship_damage = 15
+model = ExtResource("1_pdvum")

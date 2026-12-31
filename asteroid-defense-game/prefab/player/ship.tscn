@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://e11d6tg5ccqa"]
 
-[ext_resource type="Script" uid="uid://dsqs66epdx2v4" path="res://scripts/player/ship_controller_v04.gd" id="1_xkl07"]
+[ext_resource type="Script" uid="uid://b3feld6bj37ku" path="res://scripts/player/ship_controller_v07.gd" id="1_f2yoa"]
 [ext_resource type="Script" uid="uid://dydis38xt1t3w" path="res://scripts/other/health_component.gd" id="2_f2yoa"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f2yoa"]
@@ -26,7 +26,7 @@ albedo_color = Color(0, 0.6392157, 0, 1)
 
 [node name="Ship" type="CharacterBody3D" unique_id=686999749]
 collision_mask = 4
-script = ExtResource("1_xkl07")
+script = ExtResource("1_f2yoa")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2025792211]
 transform = Transform3D(1.0362345, 0, 0, 0, 0.6072813, 0, 0, 0, 3.0778592, 0, 0, 0)
