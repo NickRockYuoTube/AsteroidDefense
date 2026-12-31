@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="WaveConfig" format=3 uid="uid://bpqfg02gg6nqu"]
+
+[ext_resource type="Script" uid="uid://1rs2fv7vlp38" path="res://scripts/main/wave_config.gd" id="1_tomys"]
+
+[resource]
+script = ExtResource("1_tomys")
+spawn_interval = 1.5

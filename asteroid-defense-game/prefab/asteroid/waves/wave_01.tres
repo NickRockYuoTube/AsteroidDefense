@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="WaveConfig" format=3 uid="uid://dfpollhebenj2"]
+
+[ext_resource type="Script" uid="uid://1rs2fv7vlp38" path="res://scripts/main/wave_config.gd" id="1_xoksa"]
+
+[resource]
+script = ExtResource("1_xoksa")
+small_count = 2

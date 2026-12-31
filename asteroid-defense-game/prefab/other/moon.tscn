@@ -14,6 +14,9 @@ rings = 16
 [sub_resource type="SphereShape3D" id="SphereShape3D_yf5fn"]
 radius = 10.0
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+radius = 12.0
+
 [node name="Moon" type="AnimatableBody3D" unique_id=211118935]
 collision_layer = 4
 physics_material_override = SubResource("PhysicsMaterial_h7p5y")
@@ -28,3 +31,10 @@ shape = SubResource("SphereShape3D_yf5fn")
 
 [node name="moon" parent="." unique_id=1221810024 instance=ExtResource("2_7ckyv")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+
+[node name="MoonShield" type="AnimatableBody3D" parent="." unique_id=1113738688]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MoonShield" unique_id=1395226055]
+shape = SubResource("SphereShape3D_g4v7s")
