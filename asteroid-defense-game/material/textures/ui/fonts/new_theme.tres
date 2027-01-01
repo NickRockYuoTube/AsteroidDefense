@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://jj70t17vsf4s"]
+
+[ext_resource type="FontFile" uid="uid://bgkuyvwckavrj" path="res://material/textures/ui/fonts/VKHUTETYPE-Regular.otf" id="1_kllfh"]
+
+[resource]
+default_font = ExtResource("1_kllfh")
+default_font_size = 24

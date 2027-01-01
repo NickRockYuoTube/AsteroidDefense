@@ -1,0 +1,226 @@
+[gd_scene format=3 uid="uid://dlw4d4gincefx"]
+
+[ext_resource type="Sky" uid="uid://3vvmr73x5jtm" path="res://material/new_sky.tres" id="1_3gud7"]
+[ext_resource type="Script" uid="uid://cg6da02vg6n0f" path="res://scripts/menu/main_menu.gd" id="1_t55bm"]
+[ext_resource type="PackedScene" uid="uid://c1b3yqwlqmwrp" path="res://prefab/other/earth.tscn" id="2_go3in"]
+[ext_resource type="PackedScene" uid="uid://n058ys8c8thm" path="res://prefab/other/moon.tscn" id="3_ys53v"]
+[ext_resource type="PackedScene" uid="uid://dq5h2q3pcec5" path="res://prefab/other/sun.tscn" id="4_pvglg"]
+[ext_resource type="PackedScene" uid="uid://clx3gl5mrhu3v" path="res://models/boat/boat_V8_onli_test.glb" id="5_t55bm"]
+[ext_resource type="Theme" uid="uid://jj70t17vsf4s" path="res://material/textures/ui/fonts/new_theme.tres" id="6_go3in"]
+[ext_resource type="Script" uid="uid://dwfwgbxtudlwu" path="res://scripts/menu/menu_ship_sway.gd" id="6_ys53v"]
+[ext_resource type="AudioStream" uid="uid://b6hwrl7dxexgu" path="res://sounds/music/mus_menu_cosmic.ogg" id="8_pvglg"]
+
+[sub_resource type="Environment" id="Environment_t0af2"]
+background_mode = 2
+sky = ExtResource("1_3gud7")
+ambient_light_source = 3
+ambient_light_color = Color(0.24563466, 0.30153415, 0.4342955, 1)
+ambient_light_sky_contribution = 0.7
+glow_enabled = true
+glow_intensity = 0.8
+glow_bloom = 0.55
+glow_blend_mode = 0
+glow_hdr_threshold = 0.6
+adjustment_brightness = 1.5
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_mvmhn"]
+
+[sub_resource type="Compositor" id="Compositor_i2v6a"]
+
+[node name="Menu" type="Node3D" unique_id=900441377 node_paths=PackedStringArray("main_page", "controls_page", "settings_page", "credits_page", "play_button", "controls_button", "settings_button", "credits_button", "exit_button", "controls_back", "settings_back", "credits_back", "fade_rect", "music_player")]
+script = ExtResource("1_t55bm")
+main_page = NodePath("Camera3D/CanvasLayer/MainUI/MarginContainer")
+controls_page = NodePath("Camera3D/CanvasLayer/MainUI/ControlsPage")
+settings_page = NodePath("Camera3D/CanvasLayer/MainUI/SettingsPage")
+credits_page = NodePath("Camera3D/CanvasLayer/MainUI/CreditsPage")
+play_button = NodePath("Camera3D/CanvasLayer/MainUI/MarginContainer/HBoxContainer/VBoxContainer/PlayButton")
+controls_button = NodePath("Camera3D/CanvasLayer/MainUI/MarginContainer/HBoxContainer/VBoxContainer/ControlsButton")
+settings_button = NodePath("Camera3D/CanvasLayer/MainUI/MarginContainer/HBoxContainer/VBoxContainer/SettingsButton")
+credits_button = NodePath("Camera3D/CanvasLayer/MainUI/MarginContainer/HBoxContainer/VBoxContainer/CreditsButton")
+exit_button = NodePath("Camera3D/CanvasLayer/MainUI/MarginContainer/HBoxContainer/VBoxContainer/ExitButton")
+controls_back = NodePath("Camera3D/CanvasLayer/MainUI/ControlsPage/VBoxContainer/BackButton")
+settings_back = NodePath("Camera3D/CanvasLayer/MainUI/SettingsPage/VBoxContainer2/BackButton")
+credits_back = NodePath("Camera3D/CanvasLayer/MainUI/CreditsPage/VBoxContainer3/BackButton")
+fade_rect = NodePath("Camera3D/CanvasLayer/MainUI/FadeRect")
+music_player = NodePath("MenuMusic")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1491096958]
+environment = SubResource("Environment_t0af2")
+camera_attributes = SubResource("CameraAttributesPractical_mvmhn")
+compositor = SubResource("Compositor_i2v6a")
+
+[node name="World" type="Node3D" parent="WorldEnvironment" unique_id=487071758]
+
+[node name="Earth" parent="WorldEnvironment/World" unique_id=521576869 instance=ExtResource("2_go3in")]
+collision_mask = 0
+
+[node name="Moon" parent="WorldEnvironment/World" unique_id=211118935 node_paths=PackedStringArray("earth", "sun") instance=ExtResource("3_ys53v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 0)
+collision_mask = 0
+earth = NodePath("../Earth")
+sun = NodePath("../Sun")
+
+[node name="Sun" parent="WorldEnvironment/World" unique_id=1590215705 instance=ExtResource("4_pvglg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 0, 0)
+collision_mask = 0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="WorldEnvironment/World/Sun" unique_id=1605584042]
+light_color = Color(1.0568186, 0.8789473, 0.6763718, 1)
+shadow_enabled = true
+omni_range = 1000.0
+omni_attenuation = 0.0
+omni_shadow_mode = 0
+
+[node name="boat_V8_onli_test" parent="WorldEnvironment/World" unique_id=520622756 instance=ExtResource("5_t55bm")]
+transform = Transform3D(-0.05542764, 0, -0.19216602, 0, 0.19999999, 0, 0.19216602, 0, -0.05542764, 1.976963, 0, 110.71533)
+script = ExtResource("6_ys53v")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=484942930]
+transform = Transform3D(0.79483145, -0.11499571, 0.59583473, 0, 0.9818803, 0.18950225, -0.6068303, -0.15062235, 0.78042936, 2.7313123, 1.2376237, 115.823975)
+current = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera3D" unique_id=537516324]
+
+[node name="MainUI" type="Control" parent="Camera3D/CanvasLayer" unique_id=141562260]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_go3in")
+
+[node name="MarginContainer" type="MarginContainer" parent="Camera3D/CanvasLayer/MainUI" unique_id=1309257931]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 128
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Camera3D/CanvasLayer/MainUI/MarginContainer" unique_id=127416480]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera3D/CanvasLayer/MainUI/MarginContainer/HBoxContainer" unique_id=1136050756]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="Camera3D/CanvasLayer/MainUI/MarginContainer/HBoxContainer/VBoxContainer" unique_id=210840523]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 38
+text = "Start"
+flat = true
+
+[node name="ControlsButton" type="Button" parent="Camera3D/CanvasLayer/MainUI/MarginContainer/HBoxContainer/VBoxContainer" unique_id=882640590]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 38
+text = "Control"
+flat = true
+
+[node name="SettingsButton" type="Button" parent="Camera3D/CanvasLayer/MainUI/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1687174818]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 38
+text = "Settings"
+flat = true
+
+[node name="CreditsButton" type="Button" parent="Camera3D/CanvasLayer/MainUI/MarginContainer/HBoxContainer/VBoxContainer" unique_id=616564511]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 38
+text = "Credits"
+flat = true
+
+[node name="ExitButton" type="Button" parent="Camera3D/CanvasLayer/MainUI/MarginContainer/HBoxContainer/VBoxContainer" unique_id=2013332186]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 38
+text = "Exit"
+flat = true
+
+[node name="TitleLabel" type="Label" parent="Camera3D/CanvasLayer/MainUI" unique_id=2137035138]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 41.0
+offset_right = 1280.0
+offset_bottom = 172.0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 62
+text = "Asteroid Defense
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StudioLabel" type="Label" parent="Camera3D/CanvasLayer/MainUI" unique_id=98578462]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 613.0
+offset_right = 1282.0
+offset_bottom = 699.0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "DemiurgeNova Team"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsPage" type="CenterContainer" parent="Camera3D/CanvasLayer/MainUI" unique_id=321727479]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera3D/CanvasLayer/MainUI/ControlsPage" unique_id=970279750]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Camera3D/CanvasLayer/MainUI/ControlsPage/VBoxContainer" unique_id=279809789]
+layout_mode = 2
+text = "Back"
+
+[node name="SettingsPage" type="CenterContainer" parent="Camera3D/CanvasLayer/MainUI" unique_id=1390821229]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Camera3D/CanvasLayer/MainUI/SettingsPage" unique_id=1165603960]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Camera3D/CanvasLayer/MainUI/SettingsPage/VBoxContainer2" unique_id=540410760]
+layout_mode = 2
+text = "Back"
+
+[node name="CreditsPage" type="CenterContainer" parent="Camera3D/CanvasLayer/MainUI" unique_id=2050804899]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="Camera3D/CanvasLayer/MainUI/CreditsPage" unique_id=1946617029]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Camera3D/CanvasLayer/MainUI/CreditsPage/VBoxContainer3" unique_id=1228532156]
+layout_mode = 2
+text = "Back"
+
+[node name="FadeRect" type="ColorRect" parent="Camera3D/CanvasLayer/MainUI" unique_id=1701554391]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=850241336]
+stream = ExtResource("8_pvglg")
