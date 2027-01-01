@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://csuhh5too76ap"]
+
+[ext_resource type="Script" uid="uid://dfrmyr3bd7kk5" path="res://scripts/player/rcs_fx.gd" id="1"]
+
+[node name="RCSFX" type="Node3D" unique_id=921924137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.83524)
+script = ExtResource("1")
+
+[node name="Top" type="Node3D" parent="." unique_id=1402688502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40096328, 0)
+
+[node name="Front" type="Marker3D" parent="Top" unique_id=1353214165]
+transform = Transform3D(-1, 0, -3.2584137e-07, 0, 1, 0, 3.2584137e-07, 0, -1, 0, 0, -0.091)
+
+[node name="Rear" type="Marker3D" parent="Top" unique_id=1692769464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.091)
+
+[node name="Left" type="Marker3D" parent="Top" unique_id=1101892728]
+transform = Transform3D(3.1391647e-07, 0, -1, 0, 1, 0, 1, 0, 3.1391647e-07, -0.091, 0, 0)
+
+[node name="Right" type="Marker3D" parent="Top" unique_id=1753249763]
+transform = Transform3D(3.1391647e-07, 0, 1, 0, 1, 0, -1, 0, 3.1391647e-07, 0.091, 0, 0)
+
+[node name="Bottom" type="Node3D" parent="." unique_id=1309062393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48466, 0)
+
+[node name="Front" type="Marker3D" parent="Bottom" unique_id=1885797733]
+transform = Transform3D(-1, 0, -3.2584137e-07, 0, 1, 0, 3.2584137e-07, 0, -1, 0, 0, -0.091)
+
+[node name="Rear" type="Marker3D" parent="Bottom" unique_id=451383460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.091)
+
+[node name="Left" type="Marker3D" parent="Bottom" unique_id=506571141]
+transform = Transform3D(3.1391647e-07, 0, -1, 0, 1, 0, 1, 0, 3.1391647e-07, -0.091, 0, 0)
+
+[node name="Right" type="Marker3D" parent="Bottom" unique_id=1811786530]
+transform = Transform3D(3.1391647e-07, 0, 1, 0, 1, 0, -1, 0, 3.1391647e-07, 0.091, 0, 0)
+
+[node name="Left" type="Node3D" parent="." unique_id=324059767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48466, 0, 0)
+
+[node name="Front" type="Marker3D" parent="Left" unique_id=1937691807]
+transform = Transform3D(-1, 0, -3.2584137e-07, 0, 1, 0, 3.2584137e-07, 0, -1, 0, 0, -0.091)
+
+[node name="Rear" type="Marker3D" parent="Left" unique_id=1799239093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.091)
+
+[node name="Up" type="Marker3D" parent="Left" unique_id=1451867557]
+transform = Transform3D(1, 0, 0, 0, 3.1391647e-07, 1, 0, -1, 3.1391647e-07, 0, 0.091, 0)
+
+[node name="Down" type="Marker3D" parent="Left" unique_id=1366454390]
+transform = Transform3D(1, 0, 0, 0, 3.1391647e-07, -1, 0, 1, 3.1391647e-07, 0, -0.091, 0)
+
+[node name="Right" type="Node3D" parent="." unique_id=825189532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48466, 0, 0)
+
+[node name="Front" type="Marker3D" parent="Right" unique_id=1080488661]
+transform = Transform3D(-1, 0, -3.2584137e-07, 0, 1, 0, 3.2584137e-07, 0, -1, 0, 0, -0.091)
+
+[node name="Rear" type="Marker3D" parent="Right" unique_id=1678100627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.091)
+
+[node name="Up" type="Marker3D" parent="Right" unique_id=657461281]
+transform = Transform3D(1, 0, 0, 0, 3.1391647e-07, 1, 0, -1, 3.1391647e-07, 0, 0.091, 0)
+
+[node name="Down" type="Marker3D" parent="Right" unique_id=414013337]
+transform = Transform3D(1, 0, 0, 0, 3.1391647e-07, -1, 0, 1, 3.1391647e-07, 0, -0.091, 0)

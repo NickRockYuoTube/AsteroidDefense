@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://pchsujeupvye"]
+
+[ext_resource type="Script" uid="uid://dyvwnoqu68pt5" path="res://scripts/player/engine_fx.gd" id="1_fx"]
+
+[node name="EngineFX" type="Node3D" unique_id=543206590]
+script = ExtResource("1_fx")
+
+[node name="Center" type="Marker3D" parent="." unique_id=941613801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0.66)
+
+[node name="Light" type="OmniLight3D" parent="Center" unique_id=622871760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.08)
+light_color = Color(0.23, 0.78, 1, 1)
+light_energy = 0.1
+omni_range = 1.0
+
+[node name="Left" type="Marker3D" parent="." unique_id=487363951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.662, -0.275, 1.07)
+
+[node name="Light" type="OmniLight3D" parent="Left" unique_id=1286598766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.08)
+light_color = Color(0.23, 0.78, 1, 1)
+light_energy = 0.1
+omni_range = 1.0
+
+[node name="Right" type="Marker3D" parent="." unique_id=1048663790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.662, -0.275, 1.07)
+
+[node name="Light" type="OmniLight3D" parent="Right" unique_id=488046358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.08)
+light_color = Color(0.23, 0.78, 1, 1)
+light_energy = 0.1
+omni_range = 1.0

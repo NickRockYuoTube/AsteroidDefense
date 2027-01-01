@@ -1,0 +1,88 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://clx3gl5mrhu3v"
+path="res://.godot/imported/boat_V8_onli_test.glb-467dc35f7bcc7d5426132d3deebcfc5f.scn"
+
+[deps]
+
+source_file="res://models/boat/boat_V8_onli_test.glb"
+dest_files=["res://.godot/imported/boat_V8_onli_test.glb-467dc35f7bcc7d5426132d3deebcfc5f.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"M_Green_Corrugated_Metal_1K": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/boat/M_Green_Corrugated_Metal_1K.tres",
+"use_external/path": "uid://k7dwvmo23imv"
+},
+"Material": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/boat/Material.tres",
+"use_external/path": "uid://btx7ra7mgivmq"
+},
+"ЖЕЛЕЗНАЯ_СТАЛЬ": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/boat/ЖЕЛЕЗНАЯ_СТАЛЬ.tres",
+"use_external/path": "uid://dhke4if6i3hwb"
+},
+"ЗАКОПЧЕНЫЙ_ЧЕРНЫЙ": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/boat/ЗАКОПЧЕНЫЙ_ЧЕРНЫЙ.tres",
+"use_external/path": "uid://ddk2ouodgbd7q"
+},
+"КОСМИЧЕСКИ_БЕЛЫЙ": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/boat/КОСМИЧЕСКИ_БЕЛЫЙ.tres",
+"use_external/path": "uid://dmr00lqs31dnb"
+},
+"КРУТОЙ_НЕОН": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/boat/КРУТОЙ_НЕОН.tres",
+"use_external/path": "uid://yrreyfehopql"
+},
+"НЕМНОЖКО_КРАСНЫЙ": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/boat/НЕМНОЖКО_КРАСНЫЙ.tres",
+"use_external/path": "uid://qlolhwtx1st5"
+},
+"ТОПЛИВНО_ОРАНЖЕВЫЙ": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/boat/ТОПЛИВНО_ОРАНЖЕВЫЙ.tres",
+"use_external/path": "uid://bfmd6l0s4npfg"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

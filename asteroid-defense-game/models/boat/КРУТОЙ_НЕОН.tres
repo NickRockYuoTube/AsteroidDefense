@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://yrreyfehopql"]
+
+[resource]
+resource_name = "КРУТОЙ_НЕОН"
+cull_mode = 2
+albedo_color = Color(0.35616797, 2.5100534, 2.9956112, 1)
+metallic = 1.0
