@@ -4,4 +4,6 @@
 
 [resource]
 script = ExtResource("1_xoksa")
-small_count = 2
+small_count = 5
+medium_count = 1
+speed_multiplier = 0.5

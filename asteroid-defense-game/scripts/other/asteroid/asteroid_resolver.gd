@@ -5,6 +5,8 @@ const Config = preload("res://scripts/other/asteroid/asteroid_config.gd")
 
 signal asteroid_spawned(id: int, size: int)
 signal asteroid_resolved(id: int, reason: StringName)
+## Emitted after the normal collision result, including surviving rebounds.
+signal asteroid_contact(id: int)
 signal earth_impact(size: int, damage: int, hp: int)
 signal solar_flare_started
 
@@ -70,7 +72,7 @@ func _register(rock: Rock) -> void:
 
 
 func spawn_asteroid(config: Config, pos: Vector3, motion: Vector3, affected := false,
-        group := 0, grace := 0.0) -> Rock:
+        group := 0, grace := 0.0, wave_speed_multiplier := 1.0) -> Rock:
     if not _ready_ok or config == null:
         return null
     var rock := asteroid_scene.instantiate() as Rock
@@ -85,6 +87,8 @@ func spawn_asteroid(config: Config, pos: Vector3, motion: Vector3, affected := f
     asteroid_container.add_child(rock)
     rock.reset_physics_interpolation()
     rock.velocity = motion
+    # Preserve the wave setting independently of velocity changes from weapons.
+    rock.set_meta("wave_speed_multiplier", maxf(0.01,wave_speed_multiplier))
     _register(rock)
     return rock
 
@@ -118,13 +122,14 @@ func fragment_asteroid(rock: Rock, affected := true) -> void:
     var group := _next_group
     _next_group += 1
     var player_caused := affected or rock.player_affected
+    var wave_multiplier := float(rock.get_meta("wave_speed_multiplier",1.0))
     for i in range(3):
         var angle := TAU * float(i) / 3.0
         var radial := u * cos(angle) + v * sin(angle)
         var pos := rock.global_position + radial * child_config.radius * 1.4
-        var motion := (forward + radial * fragment_spread).normalized() * child_config.speed
+        var motion := (forward + radial * fragment_spread).normalized() * child_config.speed * wave_multiplier
         motion = _avoid_sun(pos, motion, child_config.radius, player_caused)
-        spawn_asteroid(child_config, pos, motion, player_caused, group, sibling_grace_time)
+        spawn_asteroid(child_config, pos, motion, player_caused, group, sibling_grace_time, wave_multiplier)
     # Register children before resolving the parent (future wave counter).
     destroy_asteroid(rock, &"fragmented")
 
@@ -199,8 +204,11 @@ func _physics_process(delta: float) -> void:
             b.global_position += motions[j] * float(event.t)
             processed[j] = true
             _resolve_pair(a, b)
+            asteroid_contact.emit(a.get_instance_id())
+            asteroid_contact.emit(b.get_instance_id())
         else:
             _resolve_body(a, event.body)
+            asteroid_contact.emit(a.get_instance_id())
 
     var sun := mission_controller.get("sun") as Node3D
     for i in rocks.size():

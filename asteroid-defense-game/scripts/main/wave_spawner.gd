@@ -217,7 +217,8 @@ func _spawn_one(config: Config) -> bool:
             continue
 
         var motion := (target - pos).normalized() * config.speed * waves[current_wave - 1].speed_multiplier
-        var rock := asteroid_resolver.spawn_asteroid(config, pos, motion, false)
+        var rock := asteroid_resolver.spawn_asteroid(config, pos, motion, false, 0, 0.0,
+                waves[current_wave - 1].speed_multiplier)
         if rock == null:
             return false
         _log("Spawned %s. Pending after spawn: %d" % [Config.Size.keys()[config.size], _pending.size() - 1])

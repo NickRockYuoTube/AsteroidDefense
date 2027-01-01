@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cxijwawd2xjt2"]
+
+[ext_resource type="Script" uid="uid://5ef2hsfmw0og" path="res://scripts/player/rocket_launcher.gd" id="1"]
+[ext_resource type="PackedScene" path="res://prefab/player/weapon/rocket.tscn" id="2"]
+
+[node name="RocketLauncher" type="Node3D" unique_id=155171987]
+script = ExtResource("1")
+rocket_scene = ExtResource("2")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1639256215]
