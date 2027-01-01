@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://doum2joldiiv3" path="res://scripts/ui/crosshair_controller.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dnx2e3g8wgk00" path="res://material/textures/ui/crosshairs/tex_crosshair_attractor.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://boyurjdfykf3s" path="res://material/textures/ui/crosshairs/tex_crosshair_rocket.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://co1shx1uofpgy" path="res://material/textures/ui/crosshairs/tex_crosshair_laser.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://dnx2e3g8wgk00" path="res://material/textures/ui/crosshairs/tex_crosshair_attractor.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://bw0hjvdihbqnl" path="res://material/textures/ui/crosshairs/tex_crosshair_blocked.png" id="6"]
+
+[node name="CrosshairUI" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1")
+lasso = ExtResource("2")
+rocket = ExtResource("3")
+laser = ExtResource("4")
+attractor = ExtResource("5")
+forbidden = ExtResource("6")
+
+[node name="Crosshair" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5

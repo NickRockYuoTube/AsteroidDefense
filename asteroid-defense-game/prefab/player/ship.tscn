@@ -1,11 +1,17 @@
 [gd_scene format=3 uid="uid://e11d6tg5ccqa"]
 
-[ext_resource type="Script" uid="uid://b3feld6bj37ku" path="res://scripts/player/ship_controller_v07.gd" id="1_f2yoa"]
+[ext_resource type="Script" uid="uid://d0mpilaemtutw" path="res://scripts/player/ship_controller_v08.gd" id="1_0k3ab"]
 [ext_resource type="Script" uid="uid://dydis38xt1t3w" path="res://scripts/other/health_component.gd" id="2_f2yoa"]
 [ext_resource type="PackedScene" uid="uid://clx3gl5mrhu3v" path="res://models/boat/boat_V8_onli_test.glb" id="3_xokom"]
 [ext_resource type="Script" uid="uid://dyvwnoqu68pt5" path="res://scripts/player/engine_fx.gd" id="4_e6mt6"]
 [ext_resource type="PackedScene" uid="uid://csuhh5too76ap" path="res://prefab/player/rcs_fx.tscn" id="4_kdg80"]
 [ext_resource type="Material" uid="uid://yrreyfehopql" path="res://models/boat/КРУТОЙ_НЕОН.tres" id="5_kb7tb"]
+[ext_resource type="PackedScene" uid="uid://d0nx7riv4lq6p" path="res://prefab/player/weapon_controller.tscn" id="7_wiqml"]
+[ext_resource type="PackedScene" uid="uid://cxijwawd2xjt2" path="res://prefab/player/weapon/rocket_launcher.tscn" id="8_hpy5w"]
+[ext_resource type="PackedScene" path="res://prefab/player/weapon/laser_weapon.tscn" id="9_qyiul"]
+[ext_resource type="PackedScene" path="res://prefab/player/weapon/attractor_weapon.tscn" id="10_0k3ab"]
+[ext_resource type="PackedScene" path="res://prefab/player/ship_power.tscn" id="10_5cecr"]
+[ext_resource type="PackedScene" path="res://prefab/player/weapon/lasso_weapon.tscn" id="11_0k3ab"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f2yoa"]
 size = Vector3(1, 1.8178711, 1.3948975)
@@ -32,18 +38,18 @@ albedo_color = Color(0, 0.6392157, 0, 1)
 
 [node name="Ship" type="CharacterBody3D" unique_id=686999749]
 collision_mask = 4
-script = ExtResource("1_f2yoa")
+script = ExtResource("1_0k3ab")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2025792211]
 transform = Transform3D(1.0362345, 0, 0, 0, 0.6072813, 0, 0, 0, 3.0778592, 0, 0.24833892, -0.27295712)
 shape = SubResource("BoxShape3D_f2yoa")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1593343633]
-transform = Transform3D(1.4448283, 0, 0, 0, 0.32820892, 0, 0, 0, 1.1759069, -0.9999666, -0.5103424, 1.4670388)
+transform = Transform3D(1.4448283, 0, 0, 0, 0.32820892, 0, 0, 0, 1.1759069, -1.0442522, -0.5103424, 1.4670388)
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=1886692653]
-transform = Transform3D(1.4448283, 0, 0, 0, 0.32820892, 0, 0, 0, 1.1759069, 1.0950804, -0.5103424, 1.4670388)
+transform = Transform3D(1.4448283, 0, 0, 0, 0.32820892, 0, 0, 0, 1.1759069, 1.1484609, -0.5103424, 1.4670388)
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="Visual" type="Node3D" parent="." unique_id=1529274235]
@@ -122,3 +128,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019694567, -0.0071686357, 
 light_color = Color(0.627451, 0.99607843, 1, 1)
 light_energy = 0.1
 omni_range = 1.0
+
+[node name="WeaponController" parent="." unique_id=1855341034 instance=ExtResource("7_wiqml")]
+starting_weapon = 2
+
+[node name="RocketLauncher" parent="WeaponController" unique_id=1821401442 instance=ExtResource("8_hpy5w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59111756, -0.0085528195)
+
+[node name="LaserWeapon" parent="WeaponController" unique_id=1744216147 instance=ExtResource("9_qyiul")]
+
+[node name="AttractorWeapon" parent="WeaponController" unique_id=643654459 instance=ExtResource("10_0k3ab")]
+
+[node name="LassoWeapon" parent="WeaponController" unique_id=2130265454 instance=ExtResource("11_0k3ab")]
+
+[node name="ShipPower" parent="." unique_id=1446652234 instance=ExtResource("10_5cecr")]

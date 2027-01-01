@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://d0nx7riv4lq6p"]
+
+[ext_resource type="Script" uid="uid://bdwdxwyq3xalq" path="res://scripts/player/weapon_controller.gd" id="1"]
+[ext_resource type="PackedScene" path="res://prefab/ui/crosshair.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://3di0g14gw703" path="res://material/textures/ui/crosshairs/tex_crosshair_lasso.png" id="3_7e7ux"]
+
+[node name="WeaponController" type="Node3D" unique_id=1578770909]
+script = ExtResource("1")
+
+[node name="CrosshairUI" parent="." unique_id=1876067098 instance=ExtResource("2")]
+lasso = ExtResource("3_7e7ux")

@@ -4,4 +4,8 @@
 
 [resource]
 script = ExtResource("1_tomys")
+small_count = 5
+medium_count = 2
+large_count = 1
 spawn_interval = 1.5
+speed_multiplier = 0.5
